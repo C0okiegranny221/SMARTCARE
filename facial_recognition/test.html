@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Live Face Verification</title>
+  </head>
+  <body>
+    <h2>Face Recognition Verification</h2>
+    <video id="video" width="320" height="240" autoplay></video>
+    <p id="result"></p>
+
+    <script>
+      const video = document.getElementById("video");
+      const result = document.getElementById("result");
+
+      // Access webcam
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => { video.srcObject = stream })
+        .catch(err => console.error("Camera error:", err));
+
+      async function captureAndSend() {
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0);
+        const imageData = canvas.toDataURL("image/jpeg");
+
+        const res = await fetch("http://localhost:8000/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ image: imageData })
+        });
+        const data = await res.json();
+        result.textContent = data.message || "Processing...";
+      }
+
+      setInterval(captureAndSend, 2000); // send every 2s
+    </script>
+  </body>
+</html>
