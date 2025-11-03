@@ -16,9 +16,9 @@ app.add_middleware(
 )
 
 # Paths
-DATASET_PATH = "./face_dataset/"
+DATASET_PATH = "/Users/aryansahni/software/facial_recognition/face_dataset/"
 os.makedirs(DATASET_PATH, exist_ok=True)
-FACE_CASCADE_PATH = "/Users/aryansahni/software/Real-time-Face-Recognition-Project-main/haarcascade_frontalface_alt.xml"
+FACE_CASCADE_PATH = "/Users/aryansahni/software/facial_recognition/haarcascade_frontalface_alt.xml"
 
 # Load Haar Cascade
 face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_alt.xml')
